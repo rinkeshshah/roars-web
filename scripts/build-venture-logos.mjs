@@ -48,13 +48,24 @@ if (!SRC) {
   process.exit(1)
 }
 
-/** Source filename stem to the slug we ship. */
+/**
+ * Source filename stem to the slug we ship.
+ *
+ * A STEM WITH NO FILE IS SKIPPED, not a failure. It used to exit(1), on the
+ * reasoning that a half-built set is worse than none. That was true when the
+ * five arrived together in one zip and wrong the moment a brand sent a new
+ * logo on its own: re-running for one mark meant digging the other four out
+ * of git to satisfy the check, and re-processing an already-processed file
+ * resamples it for nothing. Each slug is now independent, and the run prints
+ * what it skipped so a missing file is still visible.
+ */
 const NAMED = {
   produit: 'produit',
   hostwala: 'hostwala',
   'logo-uxauditpro': 'uxauditpro',
   microkopy: 'microkopy',
   'get-automation': 'getautomation',
+  drapr: 'drapr',
 }
 
 /**
@@ -129,12 +140,13 @@ function inkBox(rgba, w, h) {
 mkdirSync(OUT, { recursive: true })
 const files = readdirSync(SRC).filter((f) => !f.startsWith('.') && !f.startsWith('__'))
 const manifest = []
+const skipped = []
 
 for (const [stem, slug] of Object.entries(NAMED)) {
   const file = files.find((f) => f.toLowerCase().replace(/\s+/g, '-').startsWith(stem))
   if (!file) {
-    console.error(`FAIL: no source for ${stem}`)
-    process.exit(1)
+    skipped.push(stem)
+    continue
   }
 
   const { data, info } = await sharp(join(SRC, file))
@@ -181,3 +193,6 @@ for (const m of manifest) {
   )
 }
 console.log(`\ntotal ${Math.round(manifest.reduce((n, m) => n + m.bytes, 0) / 1024)}KB`)
+if (skipped.length) {
+  console.log(`\nno source in this run, left as they are: ${skipped.join(', ')}`)
+}

@@ -118,7 +118,7 @@ export const MENU: MenuItem[] = [
     n: '02', label: 'about us', href: '/about-us/',
     eyebrow: '02 / ABOUT US',
     title: 'The team behind 1,500+ products',
-    body: 'Founded in 2005 by Rinkesh A Shah. Eight senior people, five ventures of our own, and clients who come back for the next build.',
+    body: 'Founded in 2005 by Rinkesh A Shah. Eight senior people, six ventures of our own, and clients who come back for the next build.',
     kind: 'links',
     items: [
       /* Same as Approach above: two rows, one destination. */
@@ -131,7 +131,7 @@ export const MENU: MenuItem[] = [
          this reason. A menu that lists something you cannot open is worse than
          a shorter menu. */
     ],
-    ventures: ['Produit · Hostwala · UX Audit Pro', 'Microkopy · GetAutomation'],
+    ventures: ['Produit · Hostwala · UX Audit Pro', 'Microkopy · GetAutomation · Drapr'],
   },
   {
     n: '03', label: 'approach', href: '/approach/',

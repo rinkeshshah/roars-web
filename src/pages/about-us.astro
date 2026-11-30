@@ -110,7 +110,7 @@ const awards = [
 ]
 
 /**
- * The five ventures Roars runs for itself.
+ * The six ventures Roars runs for itself.
  *
  * Names and domains are the owner's, given verbatim. Each card carries the
  * mark and the domain and NOTHING ELSE — no one-line description of what the
@@ -119,15 +119,21 @@ const awards = [
  * in the markup's shape if a line ever arrives.
  *
  * Widths and heights are the real output of scripts/build-venture-logos.mjs,
- * which normalises all five to a common 60px height. They are declared so the
+ * which normalises them all to a common 60px height. They are declared so the
  * row reserves its space before the images load.
+ *
+ * NO `url` ON MOST OF THEM, and that is not an omission: the markup falls back
+ * to `https://<domain>`, which is what every one of these resolves to. A `url`
+ * is only spelled out where the site wants a different form from its bare
+ * domain, which today is the three that prefer www.
  */
 const VENTURES = [
   { name: 'Produit', domain: 'produit.co', url: 'https://www.produit.co/', logo: '/ventures/produit.png', w: 253, h: 60 },
-  { name: 'Hostwala', domain: 'hostwala.co', url: 'https://www.hostwala.co/', logo: '/ventures/hostwala.png', w: 250, h: 60 },
+  { name: 'Hostwala', domain: 'hostwala.co', url: 'https://www.hostwala.co/', logo: '/ventures/hostwala.png', w: 280, h: 57 },
   { name: 'UX Audit Pro', domain: 'uxauditpro.com', url: 'https://www.uxauditpro.com/', logo: '/ventures/uxauditpro.png', w: 280, h: 59 },
   { name: 'MicroKopy', domain: 'microkopy.com', logo: '/ventures/microkopy.png', w: 280, h: 58 },
   { name: 'GetAutomation', domain: 'getautomation.ai', logo: '/ventures/getautomation.png', w: 280, h: 60 },
+  { name: 'Drapr', domain: 'getdrapr.com', logo: '/ventures/drapr.png', w: 247, h: 60 },
 ]
 
 const schema = [
@@ -327,7 +333,7 @@ const schema = [
   </Section>
 
   {/* ── Our ventures ─────────────────────────────────────────
-      The five products Roars runs for itself, immediately before the footer.
+      The six products Roars runs for itself, immediately before the footer.
       It earns that position: everything above it is work done for other
       people, and this answers "do they only do it for hire".
 
@@ -345,7 +351,7 @@ const schema = [
           <h2 class="agv__h">We build for ourselves too.</h2>
         </div>
         <p class="agv__lede">
-          Five products of our own, run on the same process we sell. They are where we
+          Six products of our own, run on the same process we sell. They are where we
           find out what a decision costs before we recommend it to anybody else.
         </p>
       </div>
